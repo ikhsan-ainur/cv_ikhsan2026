@@ -1,2 +1,47 @@
 
+# Dependencies
 node_modules/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Logs, caches, and temporary output
+*.log
+npm-debug.log*
+.cache/
+.sass-cache/
+__pycache__/
+*.py[cod]
+/tmp/
+/temp/
+/test-results/
+/playwright-report/
+/coverage/
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Original source material; published assets live in assets/
+/IKHSAN AINUR ROHMAN UPDATE/
+/ENG CV ATS_IKHSAN AINUR ROHMAN_PPIC.pdf
+
+# Internal planning and working notes
+/plan.md
+/cvPlan.md
+/plancv2.md
+/planDeveloperFolio.md
+/revisiCV.md
+/content-audit.md
+/validation.md
+
+# One-off migration and preview artifacts
+/implement.py
+/check.cjs
+/preview-*.png
