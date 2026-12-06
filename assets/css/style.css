@@ -1699,6 +1699,14 @@ a:hover {
   gap: clamp(2rem, 6vw, 6rem);
   padding-block: clamp(3rem, 6vw, 5rem);
 }
+.home-v2 [id] {
+  scroll-margin-top: 0;
+}
+.home-v2 .intro-greeting {
+  color: #53647a;
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+}
 .home-v2 .intro-copy {
   padding-bottom: 1rem;
   min-width: 0;
@@ -1715,7 +1723,8 @@ a:hover {
   font-size: 0.875rem;
   letter-spacing: 0.09em;
   font-weight: 750;
-  margin-bottom: 1.2rem;
+  margin-bottom: 0;
+  margin-top: 1.25rem;
 }
 .home-v2 #hero-name {
   font-size: clamp(3.1rem, 5.7vw, 5.5rem);
@@ -1804,6 +1813,29 @@ a:hover {
   font-size: 0.875rem;
   padding: 0.6rem 1rem 0.6rem 0;
 }
+.home-v2 .hero-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+}
+.home-v2 .hero-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  background: #fff;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: #263d57;
+  text-decoration: none;
+}
+.home-v2 .hero-social a:hover, .home-v2 .hero-social a:focus-visible {
+  border-color: #9aacc0;
+  background: #eef2f8;
+}
 .home-v2 .intro-portrait {
   margin: 0;
   width: 100%;
@@ -1813,9 +1845,10 @@ a:hover {
 }
 .home-v2 .portrait-frame {
   position: relative;
-  padding: 2.6rem 1rem 0.75rem;
-  border-radius: 110px 8px 8px 8px;
-  background: #13233a;
+  padding: 0.55rem;
+  border: 1px solid #dce3ed;
+  border-radius: 16px;
+  background: white;
   overflow: hidden;
 }
 .home-v2 .portrait-label {
@@ -1830,10 +1863,10 @@ a:hover {
 .home-v2 .portrait-v2 {
   width: 100%;
   height: auto;
-  aspect-ratio: 4/4.6;
+  aspect-ratio: 4/5;
   object-fit: cover;
   object-position: 50% 28%;
-  border-radius: 88px 3px 3px 3px;
+  border-radius: 10px;
 }
 .home-v2 .portrait-caption {
   display: flex;
@@ -2457,7 +2490,8 @@ a:hover {
     justify-self: center;
   }
   .home-v2 .portrait-v2 {
-    aspect-ratio: 4/4.2;
+    aspect-ratio: 4/5;
+    object-position: 50% 28%;
   }
   .home-v2 .outcome-grid {
     grid-template-columns: 1fr;
@@ -2572,6 +2606,56 @@ a:hover {
 .home-v2 .brand-mark {
   border-radius: 10px;
 }
+.home-v2 .site-nav a[aria-current=location] {
+  color: #a73c1d;
+}
+.home-v2 .site-nav a[aria-current=location]::before {
+  transform: scaleX(1);
+}
+.home-v2 .hero-social a {
+  transition: background var(--motion-fast), border-color var(--motion-fast), transform var(--motion-base) var(--motion-ease);
+}
+.home-v2 .hero-social a:hover {
+  transform: translateY(-2px);
+}
+.home-v2 .back-to-profile {
+  display: none;
+}
+.home-v2.has-back-to-profile .site-footer {
+  padding-bottom: 5rem;
+}
+.home-v2 .back-to-profile {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 4;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #d0d9e6;
+  border-radius: 10px;
+  background: #fff;
+  color: #13233a;
+  box-shadow: 0 6px 20px rgba(19, 35, 58, 0.0823529412);
+  text-decoration: none;
+  font-size: 0.875rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 200ms, transform 250ms var(--motion-ease), visibility 250ms;
+}
+.home-v2 .back-to-profile.is-visible, .home-v2 .back-to-profile:focus-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+.home-v2 .back-to-profile:hover {
+  background: #edf2f8;
+}
 .home-v2 .site-nav a:not(.nav-download)::before {
   content: "";
   position: absolute;
@@ -2643,12 +2727,12 @@ a:hover {
   color: #a73c1d;
 }
 .home-v2 .portrait-frame {
-  border-radius: 90px 20px 20px 20px;
-  box-shadow: 0 22px 45px rgba(19, 35, 58, 0.1098039216);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(19, 35, 58, 0.062745098);
   transition: transform 450ms var(--motion-ease), box-shadow 450ms var(--motion-ease);
 }
 .home-v2 .portrait-v2 {
-  border-radius: 70px 8px 8px 8px;
+  border-radius: 10px;
 }
 .home-v2 .portrait-label {
   font-size: 0.75rem;
@@ -2659,7 +2743,7 @@ a:hover {
 }
 .home-v2 .intro-portrait:hover .portrait-frame {
   transform: translateY(-4px);
-  box-shadow: 0 28px 50px rgba(19, 35, 58, 0.1450980392);
+  box-shadow: 0 18px 38px rgba(19, 35, 58, 0.0941176471);
 }
 .home-v2 .outcome-grid > a {
   transition: background-color var(--motion-base);
@@ -2833,10 +2917,10 @@ a:hover {
     letter-spacing: 0.01em;
   }
   .home-v2 .portrait-frame {
-    border-radius: 75px 16px 16px 16px;
+    border-radius: 16px;
   }
   .home-v2 .portrait-v2 {
-    border-radius: 58px 6px 6px 6px;
+    border-radius: 10px;
   }
   .home-v2 .home-jump-nav {
     gap: 0.2rem;
@@ -2856,7 +2940,49 @@ a:hover {
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 991px) {
+  .home-v2 .header-inner {
+    flex-wrap: wrap;
+  }
+  .home-v2 .site-nav {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .home-v2 .menu-toggle[aria-expanded=true] .menu-icon span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+  .home-v2 .menu-toggle[aria-expanded=true] .menu-icon span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+  .js .home-v2 .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: #13233a;
+    font-weight: 650;
+  }
+  .js .home-v2 .menu-icon {
+    display: grid;
+    gap: 5px;
+  }
+  .js .home-v2 .menu-icon span {
+    width: 19px;
+    height: 2px;
+    background: currentColor;
+  }
+  .js .home-v2 .site-nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 18px 1rem;
+    border-bottom: 1px solid #dce3ed;
+    background: white;
+  }
   .js .home-v2 .site-nav {
     display: flex;
     visibility: hidden;
@@ -2891,5 +3017,27 @@ a:hover {
   .home-v2 .capability-details details {
     height: auto !important;
     overflow: visible !important;
+  }
+}
+.js .home-v2 .back-to-profile {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready .home-v2 [data-reveal-direction=left].reveal:not(.is-visible) {
+    transform: translateX(-16px);
+  }
+  .reveal-ready .home-v2 [data-reveal-direction=right].reveal:not(.is-visible) {
+    transform: translateX(16px);
+  }
+  .reveal-ready .home-v2 [data-reveal=essential].reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+@media print {
+  .home-v2 .back-to-profile, .home-v2 .hero-social {
+    display: none !important;
   }
 }

@@ -32,6 +32,7 @@ window.addEventListener('afterprint', () => printDetails.forEach(([el, open]) =>
 
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");
+const menuBreakpoint = document.body.classList.contains("home-v2") ? "(max-width: 991px)" : "(max-width: 767px)";
 
 if (menuToggle && siteNav) {
   const closeMenu = (returnFocus) => {
@@ -47,7 +48,7 @@ if (menuToggle && siteNav) {
   });
 
   siteNav.addEventListener("click", (event) => {
-    if (event.target instanceof HTMLAnchorElement && window.matchMedia("(max-width: 767px)").matches) {
+    if (event.target instanceof HTMLAnchorElement && window.matchMedia(menuBreakpoint).matches) {
       closeMenu(false);
     }
   });
@@ -59,7 +60,7 @@ if (menuToggle && siteNav) {
   });
 
   window.addEventListener("resize", () => {
-    if (!window.matchMedia("(max-width: 767px)").matches) closeMenu(false);
+    if (!window.matchMedia(menuBreakpoint).matches) closeMenu(false);
   });
 }
 
@@ -158,7 +159,7 @@ if (document.querySelector("[data-preview]") && typeof HTMLDialogElement !== "un
 
 // Reveal only once. The HTML remains readable without JavaScript.
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-const revealTargets = document.querySelectorAll('.home-hero-copy, .portrait-stack, .section-heading, .project-list > li, .achievement-card, .skill-grid > a, .timeline-item, .project-card, .education-grid > div, [data-reveal], .intro-portrait, .editorial-heading, .experience-row, .featured-project, .project-index-item, .capability-intro, .award-feature, .award-list > article');
+const revealTargets = document.querySelectorAll('.home-hero-copy, .portrait-stack, .section-heading, .project-list > li, .achievement-card, .skill-grid > a, .timeline-item, .project-card, .education-grid > div, [data-reveal], [data-reveal-direction], .intro-portrait, .editorial-heading, .experience-row, .featured-project, .project-index-item, .capability-intro, .award-feature, .award-list > article');
 if ('IntersectionObserver' in window && !motionPreference.matches) {
   document.documentElement.classList.add('reveal-ready');
   const observer = new IntersectionObserver(entries => {
@@ -205,21 +206,36 @@ const progress = document.createElement('div');
 progress.className = 'reading-progress';
 progress.setAttribute('aria-hidden', 'true');
 header?.append(progress);
-const jumpLinks = Array.from(document.querySelectorAll('.home-jump-nav a'));
+const jumpLinks = Array.from(document.querySelectorAll('.home-v2 .site-nav a[href^="#"], .home-jump-nav a'));
+const topLink = document.querySelector('.back-to-profile');
+if (topLink) {
+  document.body.classList.add('has-back-to-profile');
+  topLink.addEventListener('focus', () => topLink.classList.add('is-visible'));
+  topLink.addEventListener('blur', () => requestAnimationFrame(updateReadingProgress));
+}
+let lastAnchorOffset = 0;
 let scrollScheduled = false;
 function updateReadingProgress() {
   const max = document.documentElement.scrollHeight - window.innerHeight;
   progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
   header?.classList.toggle('is-scrolled', window.scrollY > 16);
-  let activeLink = null;
+  const headerHeight = header?.getBoundingClientRect().height || 0;
+  const offset = Math.ceil(headerHeight + 16);
+  if (document.body.classList.contains('home-v2') && offset !== lastAnchorOffset) {
+    document.documentElement.style.setProperty('scroll-padding-top', offset + 'px');
+    lastAnchorOffset = offset;
+  }
+  let activeLink = jumpLinks[0] || null;
   jumpLinks.forEach(link => {
-    if (document.querySelector(link.hash)?.getBoundingClientRect().top <= 160) activeLink = link;
+    if (document.querySelector(link.hash)?.getBoundingClientRect().top <= offset + 8) activeLink = link;
   });
+  if (max > 0 && window.scrollY >= max - 4 && jumpLinks.length) activeLink = jumpLinks[jumpLinks.length - 1];
   jumpLinks.forEach(link => {
     link.classList.toggle('is-active', link === activeLink);
     if (link === activeLink) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
+  if (topLink) topLink.classList.toggle('is-visible', window.scrollY > 500 || document.activeElement === topLink);
   scrollScheduled = false;
 }
 window.addEventListener('scroll', () => {
