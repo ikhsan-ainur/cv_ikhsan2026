@@ -7,7 +7,8 @@
     "watch:css": "sass --watch assets/scss/main.scss:assets/css/style.css",
     "vendor": "node scripts/vendor.cjs",
     "preview": "node scripts/serve.cjs",
-    "check:motion": "node scripts/check-motion.cjs"
+    "check:motion": "node scripts/check-motion.cjs",
+    "check:navigation": "node scripts/check-navigation.cjs"
   },
   "dependencies": {
     "bootstrap": "4.3.1"

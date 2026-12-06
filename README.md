@@ -67,3 +67,7 @@ Penilaian dan rencana pembaruan ada di plancv2.md. Style khusus index ada di ass
 ## Lapisan transisi modern
 
 assets/scss/_home-motion.scss mengatur motion token, hover/focus/pressed, reveal, dan menu mobile untuk homepage. Accordion native ditingkatkan dengan Web Animations API, dapat dibalik saat diklik cepat, dan kembali ke tinggi natural setelah selesai. Reduced motion, perubahan ukuran, print, dan tab yang disembunyikan menyelesaikan animasi yang aktif. Jalankan npm run check:motion untuk pemeriksaan state; ini tidak menggantikan pengujian layout dan keyboard pada browser.
+
+## Adaptasi DeveloperFolio
+
+Plan dan audit independen sebelum eksekusi ada di planDeveloperFolio.md. Index kini memakai navigasi anchor dan indikator section aktif. Link detail tetap pada kartu/arsip. Tautan sosial tetap email dan LinkedIn pemilik. Hero penting tetap terlihat tanpa menunggu reveal; gambar asli memakai bingkai minimal dan crop CSS, bukan background removal. Jalankan npm run check:navigation dan npm run check:motion untuk memeriksa state; pengujian ini tidak menggantikan audit visual browser.
