@@ -1,9 +1,10 @@
 document.documentElement.classList.add("js");
+const localized = (english, indonesian) => window.cvLanguage?.() === 'en' ? english : indonesian;
 
 document.querySelector('[data-copy-email]')?.addEventListener('click', async () => {
   const status = document.querySelector('[data-copy-status]');
-  try { await navigator.clipboard.writeText('ikhsannainurrohman@gmail.com'); status.textContent = 'Email tersalin.'; }
-  catch { status.textContent = 'Pilih dan salin email ini: ikhsannainurrohman@gmail.com'; }
+  try { await navigator.clipboard.writeText('ikhsannainurrohman@gmail.com'); status.textContent = localized('Email copied.', 'Email tersalin.'); }
+  catch { status.textContent = localized('Select and copy this email: ikhsannainurrohman@gmail.com', 'Pilih dan salin email ini: ikhsannainurrohman@gmail.com'); }
 });
 const projectFilters = document.querySelectorAll('[data-project-filter]');
 projectFilters.forEach(button => button.addEventListener('click', () => {
@@ -13,7 +14,7 @@ projectFilters.forEach(button => button.addEventListener('click', () => {
     item.hidden = button.dataset.projectFilter !== 'semua' && !item.dataset.projectCategory.split(' ').includes(button.dataset.projectFilter);
     if (!item.hidden) count++;
   });
-  document.querySelector('[data-project-status]').textContent = `Menampilkan ${count} proyek.`;
+  document.querySelector('[data-project-status]').textContent = localized(`Showing ${count} projects.`, `Menampilkan ${count} proyek.`);
 }));
 window.addEventListener('hashchange', () => {
   const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -32,7 +33,7 @@ window.addEventListener('afterprint', () => printDetails.forEach(([el, open]) =>
 
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");
-const menuBreakpoint = document.body.classList.contains("home-v2") ? "(max-width: 991px)" : "(max-width: 767px)";
+const menuBreakpoint = "(max-width: 991px)";
 
 if (menuToggle && siteNav) {
   const closeMenu = (returnFocus) => {
@@ -85,28 +86,29 @@ if (filterButtons.length && achievements.length && filterStatus && emptyState) {
         if (isVisible) visibleCount += 1;
       });
 
-      filterStatus.textContent = `Menampilkan ${visibleCount} entri.`;
+      filterStatus.textContent = localized(`Showing ${visibleCount} ${visibleCount === 1 ? 'entry' : 'entries'}.`, `Menampilkan ${visibleCount} entri.`);
       emptyState.hidden = visibleCount > 0;
     });
   });
 }
 
-// Each thumbnail remains an ordinary link to the source when dialogs are unavailable.
-if (document.querySelector("[data-preview]") && typeof HTMLDialogElement !== "undefined") {
+// Each photo remains an ordinary link to the source when dialogs are unavailable.
+const previewSelector = 'a[data-preview], .documentation-card .documentation-cover:not([href$=".pdf"]), .documentation-photos a';
+if (document.querySelector(previewSelector) && typeof HTMLDialogElement !== "undefined") {
   const viewer = document.createElement("dialog");
   viewer.className = "viewer";
   viewer.setAttribute("aria-labelledby", "viewer-caption");
   viewer.innerHTML = `
     <div class="viewer-bar">
       <h2 id="viewer-caption" aria-live="polite"></h2>
-      <button type="button" data-close>Tutup</button>
+      <button type="button" class="viewer-close" data-close aria-label="${localized('Close', 'Tutup')}"><span aria-hidden="true">×</span></button>
     </div>
     <img class="viewer-image" alt="">
     <div class="viewer-actions">
       <a class="text-link" data-source></a>
       <div class="viewer-controls">
-        <button type="button" data-previous>Sebelumnya</button>
-        <button type="button" data-next>Berikutnya</button>
+        <button type="button" data-previous>${localized('Previous', 'Sebelumnya')}</button>
+        <button type="button" data-next>${localized('Next', 'Berikutnya')}</button>
       </div>
     </div>`;
   document.body.append(viewer);
@@ -122,19 +124,21 @@ if (document.querySelector("[data-preview]") && typeof HTMLDialogElement !== "un
     current = (index + gallery.length) % gallery.length;
     const link = gallery[current];
     const thumbnail = link.querySelector("img");
-    image.src = thumbnail.currentSrc || thumbnail.src;
-    image.alt = thumbnail.alt;
-    caption.textContent = link.dataset.preview;
+    image.src = thumbnail ? (thumbnail.currentSrc || thumbnail.src) : link.href;
+    image.alt = thumbnail?.alt || link.textContent.trim();
+    const itemLabel = link.dataset.preview || (thumbnail?.alt || link.textContent.trim());
+    const documentationTitle = link.closest('.documentation-card')?.querySelector('h3')?.textContent.trim();
+    caption.textContent = documentationTitle ? `${documentationTitle} — ${itemLabel}` : itemLabel;
     source.href = link.href;
-    source.textContent = link.pathname.toLowerCase().endsWith(".pdf") ? "Buka PDF lengkap" : "Buka gambar asli";
+    source.textContent = link.pathname.toLowerCase().endsWith(".pdf") ? localized('Open full PDF', 'Buka PDF lengkap') : localized('Open original image', 'Buka gambar asli');
     controls.hidden = gallery.length < 2;
   }
 
   document.addEventListener("click", (event) => {
-    const link = event.target.closest("a[data-preview]");
+    const link = event.target.closest(previewSelector);
     if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    gallery = Array.from(link.closest("section").querySelectorAll("a[data-preview]"))
+    gallery = Array.from((link.closest(".achievement-card") || link.closest(".documentation-card") || link.closest("section")).querySelectorAll(previewSelector))
       .filter((item) => !item.closest("[hidden]"));
     showItem(gallery.indexOf(link));
     viewer.showModal();
@@ -153,6 +157,12 @@ if (document.querySelector("[data-preview]") && typeof HTMLDialogElement !== "un
     if (event.target !== viewer) return;
     const bounds = viewer.getBoundingClientRect();
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) viewer.close();
+  });
+  document.addEventListener('languagechange', () => {
+    viewer.querySelector('[data-close]').setAttribute('aria-label', localized('Close', 'Tutup'));
+    viewer.querySelector('[data-previous]').textContent = localized('Previous', 'Sebelumnya');
+    viewer.querySelector('[data-next]').textContent = localized('Next', 'Berikutnya');
+    if (viewer.open && gallery.length) showItem(current);
   });
 }
 
@@ -206,7 +216,6 @@ const progress = document.createElement('div');
 progress.className = 'reading-progress';
 progress.setAttribute('aria-hidden', 'true');
 header?.append(progress);
-const jumpLinks = Array.from(document.querySelectorAll('.home-v2 .site-nav a[href^="#"], .home-jump-nav a'));
 const topLink = document.querySelector('.back-to-profile');
 if (topLink) {
   document.body.classList.add('has-back-to-profile');
@@ -217,7 +226,7 @@ let lastAnchorOffset = 0;
 let scrollScheduled = false;
 function updateReadingProgress() {
   const max = document.documentElement.scrollHeight - window.innerHeight;
-  progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+  progress.style.transform = 'scaleX(' + (max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0) + ')';
   header?.classList.toggle('is-scrolled', window.scrollY > 16);
   const headerHeight = header?.getBoundingClientRect().height || 0;
   const offset = Math.ceil(headerHeight + 16);
@@ -225,16 +234,6 @@ function updateReadingProgress() {
     document.documentElement.style.setProperty('scroll-padding-top', offset + 'px');
     lastAnchorOffset = offset;
   }
-  let activeLink = jumpLinks[0] || null;
-  jumpLinks.forEach(link => {
-    if (document.querySelector(link.hash)?.getBoundingClientRect().top <= offset + 8) activeLink = link;
-  });
-  if (max > 0 && window.scrollY >= max - 4 && jumpLinks.length) activeLink = jumpLinks[jumpLinks.length - 1];
-  jumpLinks.forEach(link => {
-    link.classList.toggle('is-active', link === activeLink);
-    if (link === activeLink) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
   if (topLink) topLink.classList.toggle('is-visible', window.scrollY > 500 || document.activeElement === topLink);
   scrollScheduled = false;
 }
@@ -251,7 +250,16 @@ document.addEventListener('click', event => {
 });
 // Announce the initial archive count as well as subsequent filter results.
 const initialProjectStatus = document.querySelector('[data-project-status]');
-if (initialProjectStatus) initialProjectStatus.textContent = 'Menampilkan ' + document.querySelectorAll('[data-project-category]').length + ' proyek.';
+if (initialProjectStatus) initialProjectStatus.textContent = localized('Showing ' + document.querySelectorAll('[data-project-category]').length + ' projects.', 'Menampilkan ' + document.querySelectorAll('[data-project-category]').length + ' proyek.');
+document.addEventListener('languagechange', () => {
+  if (initialProjectStatus) initialProjectStatus.textContent = localized('Showing ' + document.querySelectorAll('[data-project-category]:not([hidden])').length + ' projects.', 'Menampilkan ' + document.querySelectorAll('[data-project-category]:not([hidden])').length + ' proyek.');
+  if (filterStatus) {
+    const count = document.querySelectorAll('[data-kategori]:not([hidden])').length;
+    filterStatus.textContent = localized(`Showing ${count} ${count === 1 ? 'entry' : 'entries'}.`, `Menampilkan ${count} entri.`);
+  }
+  const copyStatus = document.querySelector('[data-copy-status]');
+  if (copyStatus) copyStatus.textContent = '';
+});
 
 
 // Smooth native details enhancement. Native keyboard/print/no-JS behavior remains.
@@ -296,3 +304,34 @@ function settleAllDetails() {
 window.addEventListener('resize', settleAllDetails);
 motionPreference.addEventListener('change', event => { if (event.matches) settleAllDetails(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) settleAllDetails(); });
+
+// A small engineering tool follows the pointer without replacing the native cursor.
+if (window.matchMedia('(pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+  const toolCursor = document.createElement('div');
+  toolCursor.className = 'tool-cursor';
+  toolCursor.setAttribute('aria-hidden', 'true');
+  toolCursor.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5a6 6 0 0 1-7.8 5.74l-6.1 6.1a2.1 2.1 0 0 1-3-3l6.1-6.1A6 6 0 0 1 18 2l-3.5 3.5 1 3 3 1L21 7.5Z"/></svg>';
+  document.body.append(toolCursor);
+
+  let pointerFrame = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    toolCursor.classList.add('is-visible');
+    toolCursor.classList.toggle('is-interactive', event.target instanceof Element && !!event.target.closest('a,button,summary,[role="button"]'));
+    if (pointerFrame) return;
+    pointerFrame = requestAnimationFrame(() => {
+      const x = Math.min(pointerX + 16, window.innerWidth - 34);
+      const y = Math.min(pointerY + 16, window.innerHeight - 34);
+      toolCursor.style.transform = `translate3d(${Math.max(0, x)}px, ${Math.max(0, y)}px, 0)`;
+      pointerFrame = 0;
+    });
+  }, { passive: true });
+  document.addEventListener('pointerout', event => {
+    if (!event.relatedTarget) toolCursor.classList.remove('is-visible');
+  });
+  window.addEventListener('blur', () => toolCursor.classList.remove('is-visible'));
+}
