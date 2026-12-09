@@ -10,8 +10,10 @@ for (const page of pages) {
   assert(nav.includes('href="index.html#kontak"'), `${page}: contact link`);
   assert(nav.includes(`aria-current="page" href="${page}"`), `${page}: active page`);
   assert(html.includes('data-language-toggle'), `${page}: language switch`);
+  assert(html.includes('data-theme-toggle'), `${page}: theme switch`);
+  assert(html.includes('assets/js/theme.js'), `${page}: theme script`);
   for (const target of pages) assert(fs.existsSync(path.join(process.cwd(), target)));
-  console.log(`PASS ${page}: page links, active state, contact, and language switch`);
+  console.log(`PASS ${page}: page links, active state, contact, language and theme switches`);
 }
 const documentation = fs.readFileSync('dokumentasi.html', 'utf8');
 for (const [, target] of documentation.matchAll(/(?:href|src)="([^"]+)"/g)) {
