@@ -52,7 +52,7 @@ Logo menggunakan object-fit: contain agar proporsinya tetap utuh. BOSAGA, PTLF, 
 
 ## Mengubah konten
 
-Edit HTML pada halaman terkait. Untuk menambah kartu, ikuti struktur project-list atau achievement-card. Reveal otomatis diterapkan pada jenis kartu yang didukung oleh main.js. Nama berkas dengan spasi harus memakai URL encoding pada src atau href. Semua CTA CV diarahkan ke assets/docs/cvIkhsan.pdf.
+Edit HTML pada halaman terkait. Untuk menambah kartu, ikuti struktur project-list atau achievement-card. Reveal otomatis diterapkan pada jenis kartu yang didukung oleh main.js. Nama berkas dengan spasi harus memakai URL encoding pada src atau href. Semua CTA CV diarahkan ke assets/docs/cvIkhsan3.pdf.
 
 Setelah mengedit SCSS, jalankan npm run build:css dan commit sumber SCSS beserta CSS hasilnya. Untuk hosting statis, salin empat HTML dan folder assets; node_modules tidak perlu dipublikasikan. Tidak ada publikasi hosting yang dilakukan oleh pembaruan ini.
 
@@ -62,7 +62,7 @@ Jalankan node --check assets/js/main.js dan npm run build:css. Pemeriksaan tauta
 
 ## Homepage CV 2
 
-Penilaian dan rencana pembaruan ada di plancv2.md. Style khusus index ada di assets/scss/_home-v2.scss, diimpor terakhir oleh main.scss dan dibatasi .home-v2. Keahlian di index memakai details/summary native yang dapat dibuka dengan keyboard tanpa JavaScript. Hero memakai foto asli dan tombol CV utama; berkas CV tetap assets/docs/cvIkhsan.pdf.
+Penilaian dan rencana pembaruan ada di plancv2.md. Style khusus index ada di assets/scss/_home-v2.scss, diimpor terakhir oleh main.scss dan dibatasi .home-v2. Keahlian di index memakai details/summary native yang dapat dibuka dengan keyboard tanpa JavaScript. Hero memakai foto asli dan tombol CV utama; berkas CV tetap assets/docs/cvIkhsan3.pdf.
 
 ## Lapisan transisi modern
 

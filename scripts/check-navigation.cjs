@@ -23,5 +23,5 @@ for (const [, target] of documentation.matchAll(/(?:href|src)="([^"]+)"/g)) {
     assert(destination.includes(`id="${anchor}"`), `dokumentasi.html: missing ${target}`);
   }
 }
-assert((documentation.match(/class="documentation-card"/g) || []).length === 9, 'dokumentasi.html: nine documentation groups');
+assert((documentation.match(/class="documentation-card"/g) || []).length === 12, 'dokumentasi.html: twelve documentation groups');
 console.log('PASS dokumentasi.html: all local document and image links resolve');
