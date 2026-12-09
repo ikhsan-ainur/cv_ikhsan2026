@@ -169,7 +169,7 @@ if (document.querySelector(previewSelector) && typeof HTMLDialogElement !== "und
 
 // Reveal only once. The HTML remains readable without JavaScript.
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-const revealTargets = document.querySelectorAll('.home-hero-copy, .portrait-stack, .section-heading, .project-list > li, .achievement-card, .skill-grid > a, .timeline-item, .project-card, .education-grid > div, [data-reveal], [data-reveal-direction], .intro-portrait, .editorial-heading, .experience-row, .featured-project, .project-index-item, .capability-intro, .award-feature, .award-list > article');
+const revealTargets = document.querySelectorAll('.home-hero-copy, .portrait-stack, .section-heading, .project-list > li, .achievement-card, .skill-grid > a, .timeline-item, .project-card, .campus-card, .education-grid > div, [data-reveal], [data-reveal-direction], .intro-portrait, .editorial-heading, .experience-row, .featured-project, .project-index-item, .capability-intro, .award-feature, .award-list > article');
 if ('IntersectionObserver' in window && !motionPreference.matches) {
   document.documentElement.classList.add('reveal-ready');
   const observer = new IntersectionObserver(entries => {
@@ -306,7 +306,7 @@ motionPreference.addEventListener('change', event => { if (event.matches) settle
 document.addEventListener('visibilitychange', () => { if (document.hidden) settleAllDetails(); });
 
 // A small engineering tool follows the pointer without replacing the native cursor.
-if (window.matchMedia('(pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+if (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
   const toolCursor = document.createElement('div');
   toolCursor.className = 'tool-cursor';
   toolCursor.setAttribute('aria-hidden', 'true');

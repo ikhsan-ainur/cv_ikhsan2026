@@ -112,6 +112,11 @@ a:hover { color: var(--color-accent); }
 .case-list .company-website:hover { color: #762009; }
 .case-list .company-website span { transition: transform .2s $ease; }
 .case-list .company-website:hover span, .case-list .company-website:focus-visible span { transform: translate(2px,-2px); }
+.academic-experience .section-heading { margin-bottom: 1.6rem; }
+.academic-experience .project-content ul { margin: 1rem 0; padding-left: 1.25rem; color: #475569; }
+.academic-experience .project-content li + li { margin-top: .55rem; }
+.academic-links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin-top: 1.2rem; }
+.academic-links a { color: #a83215; font-size: .9rem; font-weight: 700; text-underline-offset: .25em; }
 .project-list { gap: 1.25rem; margin-top: 2rem; }
 .project-list > li { min-width: 0; }
 .project-tile { min-height: 260px; padding: 1.6rem; border: 1px solid transparent; border-radius: 12px; @include lift; }
@@ -125,6 +130,13 @@ a:hover { color: var(--color-accent); }
 .project-tile h3 { font-size: 1.55rem; margin-top: auto; }
 .project-tile p { font-size: .95rem; line-height: 1.6; margin-top: .6rem; }
 .project-tile .tile-link { display: block; margin-top: 1.5rem; padding-top: 1rem; width: 100%; border-top: 1px solid currentColor; font-size: .85rem; font-weight: 600; opacity: .8; }
+.project-tile-media { display: block; width: 100%; margin-top: 1rem; overflow: hidden; border-radius: 7px; background: rgba(255,255,255,.12); }
+.project-tile-media img { display: block; width: 100%; height: 150px; object-fit: cover; transition: transform .25s $ease; }
+.project-tile-media:hover img, .project-tile-media:focus-visible img { transform: scale(1.035); }
+.project-tile-media--document { background: #fff; }
+.project-tile-media--document img { object-fit: contain; padding: .35rem; }
+.project-covers .project-tile .tile-link { margin-top: auto; text-underline-offset: .2em; }
+.project-covers .project-tile .tile-link:hover, .project-covers .project-tile .tile-link:focus-visible { opacity: 1; }
 .cover-research { background: $navy; color: white; }
 .cover-bosaga { background: #e9f0ed; color: #183d32; border-color: #d6e3dc; }
 .cover-ptlf { background: #edf0f5; color: $navy; border-color: $line; }
