@@ -64,6 +64,42 @@
     'STMIK PPKIA Pradnya Paramita dan Capai Cita Indonesia':'STMIK PPKIA Pradnya Paramita and Capai Cita Indonesia',
     'Portofolio Teknik Industri — Ikhsan Ainur Rohman':'Industrial Engineering Portfolio — Ikhsan Ainur Rohman','Pengalaman — Ikhsan Ainur Rohman':'Experience — Ikhsan Ainur Rohman','Proyek — Ikhsan Ainur Rohman':'Projects — Ikhsan Ainur Rohman','Lomba & prestasi — Ikhsan Ainur Rohman':'Competitions & Awards — Ikhsan Ainur Rohman'
   };
+  const idWork = {
+    'October 2026 – Present':'Oktober 2026 – Sekarang',
+    'August 2026 – October 2026':'Agustus 2026 – Oktober 2026',
+    'February 2025 – June 2025':'Februari 2025 – Juni 2025',
+    'Logistics and Procurement Staff – Construction Project':'Staf Logistik dan Pengadaan – Proyek Konstruksi',
+    'PPIC Intern – MAGANGHUB Program':'Magang PPIC – Program MAGANGHUB',
+    'PPIC Intern – Production Planning and Inventory Control':'Magang PPIC – Perencanaan Produksi dan Pengendalian Persediaan',
+    '98% concrete delivery target fulfillment · 97% inventory accuracy':'98% pemenuhan target pengiriman beton · 97% akurasi persediaan',
+    '95% inventory accuracy across 5,000+ skids of ETP materials':'95% akurasi persediaan pada 5.000+ skid material ETP',
+    '13% lower raw material inventory costs across 76 material types':'Biaya persediaan bahan baku turun 13% pada 76 jenis material',
+    'Read more':'Lihat selengkapnya','Show less':'Tampilkan lebih sedikit',
+    'Key Achievement:':'Pencapaian utama:','Tools:':'Perangkat:','Methods:':'Metode:',
+    'View documentation ↗':'Lihat dokumentasi ↗',
+    'Optimized on-site storage layouts for 120+ material types and established standardized material retrieval SOPs across 18 subcontractors, reducing material handling time and preventing material availability bottlenecks.':'Mengoptimalkan tata letak penyimpanan di lokasi proyek untuk 120+ jenis material dan menyusun SOP pengambilan material bagi 18 subkontraktor, sehingga waktu penanganan material berkurang dan hambatan ketersediaan material dapat dicegah.',
+    'Coordinated daily concrete delivery schedules with 4 batching plant vendors, covering approximately 656 m³ (109 mixer trucks) of weekly concrete pouring volume.':'Mengoordinasikan jadwal pengiriman beton harian dengan 4 vendor batching plant untuk volume pengecoran sekitar 656 m³ (109 truk mixer) per minggu.',
+    'Verified incoming and outgoing materials and coordinated unloading for 60+ trucks, collaborating with the Engineering team to maintain safe and efficient site traffic flow.':'Memverifikasi material masuk dan keluar serta mengoordinasikan pembongkaran lebih dari 60 truk bersama tim Engineering untuk menjaga arus kendaraan proyek tetap aman dan efisien.',
+    'Monitored daily inventory movements and prepared weekly logistics reports covering incoming materials, material withdrawals, and stock balances, maintaining inventory accuracy and reliable reporting records.':'Memantau pergerakan persediaan harian dan menyusun laporan logistik mingguan tentang material masuk, pengambilan material, serta saldo stok untuk menjaga akurasi persediaan dan keandalan catatan.',
+    'Achieved a 98% concrete delivery target fulfillment rate while maintaining 97% inventory accuracy through coordinated logistics operations and systematic stock monitoring.':'Mencapai pemenuhan target pengiriman beton 98% dan mempertahankan akurasi persediaan 97% melalui koordinasi logistik serta pemantauan stok yang sistematis.',
+    'Microsoft Excel (Pivot Table, VLOOKUP/XLOOKUP).':'Microsoft Excel (Pivot Table, VLOOKUP/XLOOKUP).',
+    'Standard Operating Procedures (SOP), inventory monitoring, material verification, delivery scheduling.':'Standard Operating Procedures (SOP), pemantauan persediaan, verifikasi material, penjadwalan pengiriman.',
+    'Managed Warehouse Management System workflows and implemented FIFO principles for Electrolytic Tinplate raw materials and finished goods, preventing material degradation and dead stock accumulation.':'Mengelola alur kerja Warehouse Management System dan menerapkan FIFO untuk bahan baku Electrolytic Tinplate serta barang jadi guna mencegah penurunan mutu material dan penumpukan stok tidak bergerak.',
+    'Maintained inventory records covering raw materials, work-in-process components (slitting, printing, and coating), and assembly lines.':'Memelihara catatan persediaan bahan baku, komponen dalam proses (slitting, printing, dan coating), serta lini perakitan.',
+    'Conducted monthly stock takes and routine cycle counts across warehouse and production areas to maintain accurate physical inventory records and monitor stock movements.':'Melakukan stock opname bulanan dan cycle count rutin di gudang serta area produksi untuk menjaga akurasi catatan fisik dan memantau pergerakan stok.',
+    'Reconciled physical inventory counts against system records, performed root cause analysis on discrepancies, and prepared stock adjustment reports to resolve inventory variances promptly.':'Merekonsiliasi stok fisik dengan catatan sistem, menganalisis akar penyebab selisih, dan menyusun laporan penyesuaian stok untuk segera menyelesaikan perbedaan persediaan.',
+    'Verified incoming and outgoing delivery documents against physical goods and performed pre-audit cut-off checks to maintain accurate and audit-ready inventory records.':'Memeriksa dokumen pengiriman masuk dan keluar terhadap barang fisik serta melakukan pemeriksaan cut-off pra-audit agar catatan persediaan akurat dan siap diaudit.',
+    'Managed inventory across 5,000+ skids of ETP materials while achieving 95% inventory accuracy through systematic stock monitoring, FIFO implementation, and inventory reconciliation.':'Mengelola lebih dari 5.000 skid material ETP dengan akurasi persediaan 95% melalui pemantauan stok, penerapan FIFO, dan rekonsiliasi persediaan yang sistematis.',
+    'Warehouse Management System (WMS), Microsoft Excel (Pivot Table, VLOOKUP/XLOOKUP).':'Warehouse Management System (WMS), Microsoft Excel (Pivot Table, VLOOKUP/XLOOKUP).',
+    'First In, First Out (FIFO), Stock Taking, Cycle Counting, Inventory Reconciliation, Root Cause Analysis, Stock Adjustment, Audit Cut-off Procedures.':'First In, First Out (FIFO), stock opname, cycle counting, rekonsiliasi persediaan, analisis akar masalah, penyesuaian stok, prosedur cut-off audit.',
+    'Prepared Master Capacity Planning and developed Master Production Schedules (MPS) per three-month planning cycle, serving as the basis for daily Production Work Orders (SPK) within 7 workstations.':'Menyusun Master Capacity Planning dan Master Production Schedule (MPS) setiap siklus tiga bulan sebagai dasar Surat Perintah Kerja (SPK) harian pada 7 stasiun kerja.',
+    'Controlled raw material (RM) and finished goods (FG) inventory movements while recording daily production material consumption to prevent stock shortages and production disruptions.':'Mengendalikan pergerakan persediaan bahan baku (RM) dan barang jadi (FG), serta mencatat pemakaian material produksi harian untuk mencegah kekurangan stok dan gangguan produksi.',
+    'Improved demand forecasting through the Moving Average method and analyzed demand trends to support inventory planning and material scheduling decisions.':'Meningkatkan peramalan permintaan dengan metode Moving Average dan menganalisis tren permintaan untuk mendukung perencanaan persediaan serta penjadwalan material.',
+    'Extracted Bill of Materials (BOM) data from Microsoft Dynamics ERP to calculate net material requirements based on production plans and prepared material purchasing schedules for the Purchasing team.':'Mengambil data Bill of Materials (BOM) dari Microsoft Dynamics ERP untuk menghitung kebutuhan bersih material berdasarkan rencana produksi dan menyusun jadwal pembelian bagi tim Purchasing.',
+    'Reduced raw material inventory costs by 13% across 76 material types through EOQ implementation while developing production schedules covering 20+ products and 40+ machines.':'Menurunkan biaya persediaan bahan baku 13% pada 76 jenis material melalui penerapan EOQ sambil menyusun jadwal produksi untuk 20+ produk dan 40+ mesin.',
+    'Microsoft Dynamics ERP, Microsoft Excel (Forecasting, Solver), POM-QM.':'Microsoft Dynamics ERP, Microsoft Excel (Forecasting, Solver), POM-QM.',
+    'Master Production Scheduling (MPS), Master Capacity Planning, Moving Average Forecasting, Economic Order Quantity (EOQ), Material Requirements Planning (MRP), Bill of Materials (BOM), Inventory Control.':'Master Production Scheduling (MPS), Master Capacity Planning, peramalan Moving Average, Economic Order Quantity (EOQ), Material Requirements Planning (MRP), Bill of Materials (BOM), pengendalian persediaan.'
+  };
   const attributePhrases = [
     ['Portofolio Teknik Industri Ikhsan Ainur Rohman. Jelajahi proyek desain kemasan, penghargaan, dan pengalaman magang PPIC.','Industrial Engineering portfolio of Ikhsan Ainur Rohman. Explore packaging design projects, awards, and PPIC experience.'],
     ['Pengalaman magang PPIC Ikhsan di Arthawenasakti Gemilang dan PT Wahana Lentera Raya.','PPIC and logistics experience of Ikhsan at Arthawenasakti Gemilang, Wahana Lentera Raya, and China State Construction.'],
@@ -90,8 +126,8 @@
     }
   });
   const translate = (value, language) => {
-    if (language === 'id') return value;
     const trimmed = value.trim();
+    if (language === 'id') return idWork[trimmed] ? value.replace(trimmed, idWork[trimmed]) : value;
     return en[trimmed] ? value.replace(trimmed, en[trimmed]) : value;
   };
   let language = localStorage.getItem('cv-language') === 'id' ? 'id' : 'en';

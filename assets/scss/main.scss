@@ -117,6 +117,24 @@ a:hover { color: var(--color-accent); }
 .academic-experience .project-content li + li { margin-top: .55rem; }
 .academic-links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin-top: 1.2rem; }
 .academic-links a { color: #a83215; font-size: .9rem; font-weight: 700; text-underline-offset: .25em; }
+.professional-experience .project-card { align-items: stretch; }
+.professional-experience .project-content { min-width: 0; }
+.professional-experience .project-content h3 { margin-top: 1rem; font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.35; }
+.professional-experience .result { margin: 1.15rem 0 1.25rem; padding-left: .8rem; border-left: 3px solid var(--color-accent); }
+.experience-details { margin-top: 1.2rem; padding: 0; border-top: 1px solid var(--color-line); }
+.experience-details summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 50px; padding: .7rem 0; color: var(--color-accent); list-style: none; font-size: .92rem; font-weight: 750; }
+.experience-details summary::-webkit-details-marker { display: none; }
+.experience-details summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+.experience-details .detail-close-label, .experience-details[open] .detail-open-label { display: none; }
+.experience-details[open] .detail-close-label { display: inline; }
+.detail-chevron { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--color-line); border-radius: 50%; font-size: 1.2rem; transition: transform .28s $ease, border-color .28s $ease; }
+.experience-details[open] .detail-chevron { transform: rotate(180deg); border-color: var(--color-accent); }
+.experience-details-body { padding: .4rem 0 1.1rem; color: var(--color-muted); font-size: .93rem; line-height: 1.7; }
+.experience-details-body ul { margin: 0 0 1.2rem; padding-left: 1.25rem; }
+.experience-details-body li { margin-bottom: .8rem; padding-left: .15rem; }
+.experience-details-body p { margin: .8rem 0 !important; color: var(--color-muted) !important; }
+.experience-details-body strong { color: var(--color-text); }
+.experience-details-body .text-link { display: inline-block; margin-top: .5rem; }
 .project-list { gap: 1.25rem; margin-top: 2rem; }
 .project-list > li { min-width: 0; }
 .project-tile { min-height: 260px; padding: 1.6rem; border: 1px solid transparent; border-radius: 12px; @include lift; }

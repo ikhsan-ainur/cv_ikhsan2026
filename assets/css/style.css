@@ -1925,6 +1925,109 @@ a:hover {
   text-underline-offset: 0.25em;
 }
 
+.professional-experience .project-card {
+  align-items: stretch;
+}
+
+.professional-experience .project-content {
+  min-width: 0;
+}
+
+.professional-experience .project-content h3 {
+  margin-top: 1rem;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.35;
+}
+
+.professional-experience .result {
+  margin: 1.15rem 0 1.25rem;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--color-accent);
+}
+
+.experience-details {
+  margin-top: 1.2rem;
+  padding: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.experience-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 50px;
+  padding: 0.7rem 0;
+  color: var(--color-accent);
+  list-style: none;
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+
+.experience-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.experience-details summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.experience-details .detail-close-label, .experience-details[open] .detail-open-label {
+  display: none;
+}
+
+.experience-details[open] .detail-close-label {
+  display: inline;
+}
+
+.detail-chevron {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  font-size: 1.2rem;
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.experience-details[open] .detail-chevron {
+  transform: rotate(180deg);
+  border-color: var(--color-accent);
+}
+
+.experience-details-body {
+  padding: 0.4rem 0 1.1rem;
+  color: var(--color-muted);
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+
+.experience-details-body ul {
+  margin: 0 0 1.2rem;
+  padding-left: 1.25rem;
+}
+
+.experience-details-body li {
+  margin-bottom: 0.8rem;
+  padding-left: 0.15rem;
+}
+
+.experience-details-body p {
+  margin: 0.8rem 0 !important;
+  color: var(--color-muted) !important;
+}
+
+.experience-details-body strong {
+  color: var(--color-text);
+}
+
+.experience-details-body .text-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
 .project-list {
   gap: 1.25rem;
   margin-top: 2rem;

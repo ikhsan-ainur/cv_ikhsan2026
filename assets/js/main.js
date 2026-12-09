@@ -264,7 +264,7 @@ document.addEventListener('languagechange', () => {
 
 // Smooth native details enhancement. Native keyboard/print/no-JS behavior remains.
 const detailsAnimations = new Map();
-const enhancedDetails = document.querySelectorAll('.home-v2 .capability-details details');
+const enhancedDetails = document.querySelectorAll('.home-v2 .capability-details details, .experience-details');
 function settleDetails(details, state) {
   const running = detailsAnimations.get(details);
   if (running) { running.animation.cancel(); detailsAnimations.delete(details); }
@@ -274,7 +274,7 @@ function settleDetails(details, state) {
 }
 enhancedDetails.forEach(details => {
   const summary = details.querySelector('summary');
-  const body = details.querySelector('.capability-body');
+  const body = details.querySelector('.capability-body, .experience-details-body');
   if (!summary || !body || typeof details.animate !== 'function') return;
   summary.addEventListener('click', event => {
     if (event.defaultPrevented || motionPreference.matches || document.hidden) return;
