@@ -22,7 +22,7 @@
     });
   };
 
-  document.addEventListener('DOMContentLoaded', () => {
+  const bindButtons = () => {
     document.querySelectorAll('[data-theme-toggle]').forEach(button => {
       button.addEventListener('click', () => {
         theme = theme === 'dark' ? 'light' : 'dark';
@@ -32,6 +32,11 @@
       });
     });
     updateButtons();
-  });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindButtons, { once: true });
+  } else {
+    bindButtons();
+  }
   document.addEventListener('languagechange', updateButtons);
 })();

@@ -18,7 +18,8 @@ for (const page of pages) {
 const documentation = fs.readFileSync('dokumentasi.html', 'utf8');
 for (const [, target] of documentation.matchAll(/(?:href|src)="([^"]+)"/g)) {
   if (/^(https?:|#)/.test(target)) continue;
-  const [file, anchor] = target.split('#');
+  const [pathAndQuery, anchor] = target.split('#');
+  const file = pathAndQuery.split('?')[0];
   assert(fs.existsSync(file), `dokumentasi.html: missing ${file}`);
   if (anchor) {
     const destination = fs.readFileSync(file, 'utf8');
